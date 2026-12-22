@@ -266,3 +266,14 @@ update_pbr() {
         return 1
     fi
 }
+
+add_timecontrol() {
+    local timecontrol_dir="$BUILD_DIR/package/luci-app-timecontrol"
+    local repo_url="https://github.com/sirpdboy/luci-app-timecontrol.git"
+    rm -rf "$timecontrol_dir" 2>/dev/null
+    echo "正在添加 luci-app-timecontrol..."
+    if ! git_retry clone --depth 1 "$repo_url" "$timecontrol_dir"; then
+        echo "错误：从 $repo_url 克隆 luci-app-timecontrol 仓库失败" >&2
+        exit 1
+    fi
+}

@@ -92,7 +92,7 @@ install_custom_feed() {
     local required_feed_dirs=(
         cups tcping v2ray-geodata luci-lib-taskd
         luci-app-netwiz luci-app-adguardhome luci-app-mosdns geo2txt
-        luci-app-passwall
+        luci-app-passwall nikki luci-app-nikki mihomo-meta
         oaf open-app-filter luci-app-oaf lucky luci-app-lucky luci-app-easytier
         luci-app-emmc-health luci-app-airoha-npu luci-app-usteer-plus
     )

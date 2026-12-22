@@ -28,7 +28,7 @@ FEEDS_CONF="feeds.conf.default"
 GOLANG_REPO="https://github.com/sbwml/packages_lang_golang"
 GOLANG_BRANCH="27.x"
 THEME_SET="vantage"
-LAN_ADDR="192.168.1.1"
+LAN_ADDR="192.168.31.1"
 
 
 # 按静态职责加载模块，执行顺序仍由本脚本统一控制。
@@ -118,6 +118,7 @@ stage_pre_install_source_fixes() {
     fix_kconfig_recursive_dependency
     fix_nf_conntrack_bridge_package_split
     fix_cups_libcups_avahi_depends
+    add_timecontrol
 }
 
 stage_feeds_install() {
