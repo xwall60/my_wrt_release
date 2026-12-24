@@ -95,6 +95,7 @@ install_custom_feed() {
         luci-app-passwall nikki luci-app-nikki mihomo-meta
         oaf open-app-filter luci-app-oaf lucky luci-app-lucky luci-app-easytier
         luci-app-emmc-health luci-app-airoha-npu luci-app-usteer-plus
+        luci-app-timecontrol
     )
     local custom_feed_sources=()
     local missing_feed_dirs=()
@@ -160,6 +161,19 @@ install_custom_feed() {
     fi
 
     if ! sync_repo_root_package_to_feed_dir "https://github.com/ZqinKing/luci-app-usteer-plus.git" "" "$custom_feed_dir" "ZqinKing/luci-app-usteer-plus" "luci-app-usteer-plus"; then
+        rm -rf "$custom_feed_dir"
+        return 1
+    fi
+    # 使用 TimouL 版本的 luci-app-timecontrol
+    # 排除可能存在的其他版本
+    rm -rf "$custom_feed_dir/luci-app-timecontrol"
+
+    if ! sync_repo_root_package_to_feed_dir \
+        "https://github.com/TimouL/luci-app-timecontrol.git" \
+        "" \
+        "$custom_feed_dir" \
+        "TimouL/luci-app-timecontrol" \
+        "luci-app-timecontrol"; then
         rm -rf "$custom_feed_dir"
         return 1
     fi
