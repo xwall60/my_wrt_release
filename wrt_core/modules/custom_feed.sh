@@ -47,6 +47,41 @@ fix_emmc_health_luci_js_deps() {
     fi
 }
 
+fix_timecontrol_permissions() {
+    local package_dir="$1"
+    local makefile_path="$package_dir/Makefile"
+    local script_path
+
+    if [ ! -f "$makefile_path" ]; then
+        echo "错误：TimeControl Makefile 不存在：$makefile_path" >&2
+        return 1
+    fi
+
+    local scripts=(
+        "root/usr/bin/timecontrol-quota"
+        "root/usr/libexec/timecontrol-status"
+        "root/usr/share/timecontrol/quota.sh"
+    )
+
+    for script_path in "${scripts[@]}"; do
+        if [ ! -f "$package_dir/$script_path" ]; then
+            echo "错误：TimeControl 脚本不存在：$script_path" >&2
+            return 1
+        fi
+
+        chmod 755 "$package_dir/$script_path" || return 1
+        echo "已设置执行权限：$script_path"
+    done
+
+    sed -i \
+        -e '\|^chmod +x /usr/bin/timecontrol-quota 2>/dev/null$|d' \
+        -e '\|^chmod +x /usr/libexec/timecontrol-status 2>/dev/null$|d' \
+        -e '\|^chmod +x /usr/share/timecontrol/quota.sh 2>/dev/null$|d' \
+        "$makefile_path"
+
+    echo "TimeControl 权限修复完成。"
+}
+
 fix_airoha_npu_luci_mk() {
     local package_dir="$1"
     local makefile_path
@@ -180,7 +215,11 @@ install_custom_feed() {
         rm -rf "$custom_feed_dir"
         return 1
     fi
-
+    
+    if ! fix_timecontrol_permissions "$custom_feed_dir/luci-app-timecontrol"; then
+        rm -rf "$custom_feed_dir"
+        return 1
+    fi
     register_local_feed_source "$custom_feed_dir" "$feeds_path"
 
     echo "正在更新 $custom_feed_name 本地 feed 索引..."
