@@ -165,19 +165,6 @@ install_custom_feed() {
         rm -rf "$custom_feed_dir"
         return 1
     fi
-    # 使用 TimouL 版本的 luci-app-timecontrol
-    # 排除可能存在的其他版本
-    rm -rf "$custom_feed_dir/luci-app-timecontrol"
-
-    if ! sync_repo_root_package_to_feed_dir \
-        "https://github.com/TimouL/luci-app-timecontrol.git" \
-        "" \
-        "$custom_feed_dir" \
-        "TimouL/luci-app-timecontrol" \
-        "luci-app-timecontrol"; then
-        rm -rf "$custom_feed_dir"
-        return 1
-    fi
 
     if ! remove_nested_airoha_npu_package "$custom_feed_dir/luci-app-airoha-npu"; then
         rm -rf "$custom_feed_dir"
